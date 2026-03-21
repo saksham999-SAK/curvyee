@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ADD THIS TO FIX THE FROZEN LOOP */
+@layer utilities {
+  .animate-logoloop-h {
+    animation: logoloop-h var(--logoloop-speed) linear infinite;
+  }
+
+  .animate-logoloop-v {
+    animation: logoloop-v var(--logoloop-speed) linear infinite;
+  }
+}
+
+@keyframes logoloop-h {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes logoloop-v {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@theme {
+  --color-primary: #000000;
+  --color-accent: #F5A623;
+  --color-secondary: #EAB94C;
+  --color-bg: #FCFDFE;
+  --color-text: #1C1C1B;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(to right, var(--color-accent), var(--color-secondary));
+}
+
+.bg-gradient-accent {
+  background-image: linear-gradient(to right, var(--color-accent), var(--color-secondary));
+}
+
+@keyframes logoloop-h {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes logoloop-v {
+  0% {
+    transform: translateY(0%);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-logoloop-h {
+  animation: logoloop-h var(--logoloop-speed, 20s) linear infinite;
+}
+
+.animate-logoloop-v {
+  animation: logoloop-v var(--logoloop-speed, 20s) linear infinite;
+}
