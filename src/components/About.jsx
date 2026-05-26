@@ -7,11 +7,10 @@ const features = [
     id: 1,
     title: "Connect",
     description: "Discover verified founders and innovative startups aligned with your vision.",
-    icon: <FiUsers className="w-10 h-10 text-accent group-hover:text-white transition-colors duration-500 relative z-10" />,
-    // Blob shape base and hover states using CSS border-radius manipulation
-    initialRadius: "40% 60% 70% 30% / 40% 50% 60% 50%",
-    hoverRadius: "60% 40% 30% 70% / 60% 30% 70% 40%",
-    size: "col-span-12 md:col-span-7", // Asymmetric sizing
+    icon: <FiUsers className="w-10 h-10 text-black transition-colors duration-500 relative z-10" />,
+    initialRadius: "30% 70% 70% 30% / 30% 30% 70% 70%",
+    hoverRadius: "79% 21% 75% 25% / 23% 77% 23% 77%",
+    size: "col-span-12 md:col-span-7", 
     bgColor: "bg-[#F3F6F8]",
     delay: 0.1
   },
@@ -19,9 +18,9 @@ const features = [
     id: 2,
     title: "Discuss",
     description: "Engage in meaningful roundtable talks to solve critical business challenges.",
-    icon: <FiMessageCircle className="w-10 h-10 text-accent group-hover:text-white transition-colors duration-500 relative z-10" />,
-    initialRadius: "70% 30% 50% 50% / 30% 60% 40% 70%",
-    hoverRadius: "30% 70% 70% 30% / 50% 40% 60% 50%",
+    icon: <FiMessageCircle className="w-10 h-10 text-black transition-colors duration-500 relative z-10" />,
+    initialRadius: "62% 38% 61% 39% / 41% 54% 46% 59%",
+    hoverRadius: "26% 74% 23% 77% / 72% 23% 77% 28%",
     size: "col-span-12 md:col-span-5",
     bgColor: "bg-[#FAFAFA]",
     delay: 0.2
@@ -30,9 +29,9 @@ const features = [
     id: 3,
     title: "Collaborate",
     description: "Build partnerships, integrate APIs, and launch joint ventures effortlessly.",
-    icon: <FiZap className="w-10 h-10 text-accent group-hover:text-white transition-colors duration-500 relative z-10" />,
+    icon: <FiZap className="w-10 h-10 text-black transition-colors duration-500 relative z-10" />,
     initialRadius: "30% 70% 30% 70% / 50% 50% 50% 50%",
-    hoverRadius: "70% 30% 60% 40% / 40% 60% 40% 60%",
+    hoverRadius: "81% 19% 82% 18% / 19% 84% 16% 81%",
     size: "col-span-12 md:col-span-5",
     bgColor: "bg-[#FAFAFA]",
     delay: 0.3
@@ -41,9 +40,9 @@ const features = [
     id: 4,
     title: "Grow",
     description: "Scale your startup faster with shared resources and collective intelligence.",
-    icon: <FiTrendingUp className="w-10 h-10 text-accent group-hover:text-white transition-colors duration-500 relative z-10" />,
-    initialRadius: "60% 40% 50% 50% / 40% 40% 60% 60%",
-    hoverRadius: "40% 60% 40% 60% / 60% 50% 50% 40%",
+    icon: <FiTrendingUp className="w-10 h-10 text-black transition-colors duration-500 relative z-10" />,
+    initialRadius: "53% 47% 34% 66% / 54% 39% 61% 46%",
+    hoverRadius: "15% 85% 15% 85% / 85% 15% 85% 15%",
     size: "col-span-12 md:col-span-7",
     bgColor: "bg-[#F3F6F8]",
     delay: 0.4
@@ -53,33 +52,28 @@ const features = [
 const About = () => {
   return (
     <section id="about" className="py-32 px-6 bg-white relative overflow-hidden">
-      {/* Subtle background abstract blobs */}
-      <div className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-accent/5 rounded-full blur-[120px] pointer-events-none transform translate-x-1/2 -translate-y-1/2"></div>
-      <div className="absolute bottom-0 left-0 w-[30rem] h-[30rem] bg-secondary/5 rounded-full blur-[100px] pointer-events-none transform -translate-x-1/2 translate-y-1/2"></div>
-
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-left mb-20 max-w-2xl">
           <motion.h2 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-6xl font-extrabold text-primary mb-6 tracking-tight"
+            className="text-5xl md:text-6xl font-extrabold text-black mb-6 tracking-tight"
           >
             Built for <span className="text-gradient">Innovators</span>.
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+            transition={{ duration: 0.8, delay: 0.1 }}
             viewport={{ once: true }}
-            className="text-2xl text-primary/60 font-light leading-relaxed gap-6"
+            className="text-2xl text-black/60 font-light leading-relaxed"
           >
             We abandoned the traditional incubator model to build an ecosystem where real connections dictate the pace of innovation.
           </motion.p>
         </div>
 
-        {/* Asymmetrical Organic Grid */}
         <div className="grid grid-cols-12 gap-8 md:gap-12">
           {features.map((feature) => (
             <motion.div
@@ -89,31 +83,32 @@ const About = () => {
               viewport={{ once: true, margin: "-100px" }}
               whileHover={{ 
                 borderRadius: feature.hoverRadius,
-                scale: 1.02,
+                scale: 1.05,
+                rotate: 1,
                 y: -15,
-                boxShadow: "0 40px 80px -20px rgba(245, 166, 35, 0.25)"
+                boxShadow: "0 40px 80px -20px rgba(0, 0, 0, 0.12)"
               }}
               transition={{ 
-                duration: 0.7, 
+                duration: 0.8, 
                 delay: feature.delay,
-                ease: [0.16, 1, 0.3, 1],
-                borderRadius: { duration: 0.6, ease: "linear" } 
+                ease: [0.23, 1, 0.32, 1],
+                borderRadius: { duration: 0.8, ease: "easeInOut" } 
               }}
-              className={`${feature.size} ${feature.bgColor} p-12 lg:p-16 border border-primary/5 group relative overflow-hidden isolate`}
+              className={`${feature.size} ${feature.bgColor} p-12 lg:p-16 border border-black/5 group relative overflow-hidden isolate cursor-pointer`}
             >
-              {/* Intense Inner Glow on Hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-accent to-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-in-out -z-10"></div>
-              
-              <div className="mb-10 w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:bg-primary/20 group-hover:shadow-[0_0_30px_rgba(255,255,255,0.6)] backdrop-blur-md transition-all duration-500 border border-primary/5 group-hover:border-white/20">
-                {feature.icon}
-              </div>
-              
-              <h3 className="text-3xl font-bold text-primary mb-4 group-hover:text-white transition-colors duration-500">
+              {/* HEADING: Turns Yellow on hover */}
+              <h3 className="text-3xl font-bold text-black mb-4 group-hover:text-yellow-500 transition-colors duration-500">
                 {feature.title}
               </h3>
-              <p className="text-lg text-primary/60 leading-relaxed font-light group-hover:text-white/90 transition-colors duration-500 max-w-sm">
+
+              {/* PARAGRAPH: Stays Black (60% opacity) */}
+              <p className="text-lg text-black/60 leading-relaxed font-light transition-colors duration-500 max-w-sm">
                 {feature.description}
               </p>
+              
+              <div className="mt-10 w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:scale-110 transition-all duration-500 border border-black/5">
+                {feature.icon}
+              </div>
             </motion.div>
           ))}
         </div>
